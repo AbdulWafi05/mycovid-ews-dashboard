@@ -110,7 +110,7 @@ st.markdown("""
     <h1 class="hero-title">🏥 Malaysia Regional COVID-19 Outbreak & ICU Surge Surveillance</h1>
     <div class="hero-sub">
         4-Tier Analytical Early Warning & Prescriptive Bed Allocation System &nbsp;|&nbsp;
-        <strong>Abdul Wafi bin Mohd Fazeli (DI250118)</strong>
+        <strong>Abdul Wafi bin Mohd Fazeli (DI250118), Pavan Vikram A/L Vikraman (DI250115), Jugenraa A/L Moorthy (DI250158), Yugees A/L R Gunalan (DI250154), Muhammad Haziq Hakim Bin Azreen (DI250042)</strong>
     </div>
 </div>
 """, unsafe_allow_html=True)
