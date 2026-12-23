@@ -5,7 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve, accuracy_score, precision_recall_fscore_support
 
 # ==============================================================================
@@ -109,8 +109,8 @@ st.markdown("""
     <div class="hero-badge">UN SDG 3: GOOD HEALTH & WELL-BEING • BIT34503 DATA SCIENCE</div>
     <h1 class="hero-title">🏥 Malaysia Regional COVID-19 Outbreak & ICU Surge Surveillance</h1>
     <div class="hero-sub">
-        4-Tier Analytical Early Warning & Prescriptive Bed Allocation System &nbsp;|&nbsp; Group 15 &nbsp;|&nbsp;
-        <strong>Abdul Wafi bin Mohd Fazeli (DI250118), Pavan Vikram A/L Vikraman (DI250115), Muhammad Haziq Hakim Bin Azreen (DI250042), Yugees A/L R Gunalan (DI250154), Jugenraa A/L Moorthy (DI250158)</strong>
+        4-Tier Analytical Early Warning & Prescriptive Bed Allocation System &nbsp;|&nbsp;
+        <strong>Abdul Wafi bin Mohd Fazeli (DI250118)</strong>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -147,7 +147,7 @@ def train_and_evaluate_model(full_df):
 
     pipe = Pipeline([
         ("scaler", StandardScaler()),
-        ("clf", RandomForestClassifier(n_estimators=200, max_depth=8, class_weight="balanced", random_state=42))
+        ("clf", GradientBoostingClassifier(n_estimators=150, learning_rate=0.05, max_depth=4, random_state=42))
     ])
     pipe.fit(X_train, y_train)
 
@@ -581,7 +581,7 @@ with tab2:
 # ------------------------------------------------------------------------------
 with tab3:
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Champion Algorithm", "Random Forest")
+    m1.metric("Champion Algorithm", "Gradient Boosting")
     m2.metric("Test ROC-AUC Score", f"{eval_metrics['roc_auc']:.3f}")
     m3.metric("Test Accuracy", f"{eval_metrics['accuracy']*100:.1f}%")
     m4.metric("Surge Recall / F1", f"{eval_metrics['recall']*100:.1f}% / {eval_metrics['f1']:.2f}")
@@ -615,7 +615,7 @@ with tab3:
             fig_roc = go.Figure()
             fig_roc.add_trace(go.Scatter(
                 x=fpr, y=tpr, mode="lines",
-                name=f"Random Forest (AUC = {eval_metrics['roc_auc']:.3f})",
+                name=f"Gradient Boosting (AUC = {eval_metrics['roc_auc']:.3f})",
                 line=dict(color="#38bdf8", width=3)
             ))
             fig_roc.add_trace(go.Scatter(
@@ -637,9 +637,9 @@ with tab3:
     with v_col3:
         with st.container(border=True):
             st.markdown('<div class="section-header">🏆 Top 8 Predictive Lag Features</div>', unsafe_allow_html=True)
-            rf_clf = model.named_steps["clf"]
+            gb_clf = model.named_steps["clf"]
             imp_series = (
-                pd.Series(rf_clf.feature_importances_, index=eval_metrics["feature_names"])
+                pd.Series(gb_clf.feature_importances_, index=eval_metrics["feature_names"])
                 .sort_values(ascending=True)
                 .tail(8)
             )
@@ -647,7 +647,7 @@ with tab3:
                 x=imp_series.values,
                 y=imp_series.index,
                 orientation="h",
-                labels={"x": "Gini Importance", "y": ""}
+                labels={"x": "Feature Importance", "y": ""}
             )
             fig_imp.update_traces(marker_color="#fb923c")
             fig_imp.update_layout(
@@ -664,7 +664,7 @@ with tab3:
 with tab4:
     with st.container(border=True):
         st.markdown('<div class="section-header">🧪 Live "What-If" Outbreak & ICU Surge Simulator</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Adjust lagged epidemiological indicators (1 week ago & 2 weeks ago) to run real-time inference on the trained Random Forest pipeline.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-caption">Adjust lagged epidemiological indicators (1 week ago & 2 weeks ago) to run real-time inference on the trained Gradient Boosting pipeline.</div>', unsafe_allow_html=True)
 
         s1, s2, s3 = st.columns(3, gap="medium")
         with s1:
