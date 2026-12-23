@@ -109,7 +109,7 @@ st.markdown("""
     <div class="hero-badge">UN SDG 3: GOOD HEALTH & WELL-BEING • BIT34503 DATA SCIENCE</div>
     <h1 class="hero-title">🏥 Malaysia Regional COVID-19 Outbreak & ICU Surge Surveillance</h1>
     <div class="hero-sub">
-        4-Tier Analytical Early Warning & Prescriptive Bed Allocation System &nbsp;|&nbsp;
+        4-Tier Analytical Early Warning & Prescriptive Bed Allocation System &nbsp;|&nbsp; Section 2 &nbsp;|&nbsp; Group 15
         <strong>Abdul Wafi bin Mohd Fazeli (DI250118), Pavan Vikram A/L Vikraman (DI250115), Jugenraa A/L Moorthy (DI250158), Yugees A/L R Gunalan (DI250154), Muhammad Haziq Hakim Bin Azreen (DI250042)</strong>
     </div>
 </div>
